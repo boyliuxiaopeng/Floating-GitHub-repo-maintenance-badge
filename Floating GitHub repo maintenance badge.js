@@ -2,7 +2,7 @@
 // @name         Floating GitHub repo maintenance badge
 // @name:en      Floating GitHub repo maintenance badge
 // @name:zh-CN   GitHub 仓库维护状态悬浮徽章
-// @version      2.0.0
+// @version      2.1.0
 // @namespace    https://greasyfork.org/users/82488
 // @description  Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update
 // @description:en  Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update
@@ -19,7 +19,8 @@
 (function () {
     'use strict';
 
-    const BADGE_ID = 'gh-maint-float-badge';
+    const BADGE_ID = 'gh-maint-float-badge-v32';
+    const POS_STORAGE_KEY = 'gh_maint_badge_pos_v32';
     const EXCLUDED_PATHS = new Set([
         'settings', 'notifications', 'explore', 'marketplace', 'pulls',
         'issues', 'sponsors', 'topics', 'trending', 'collections', 'events',
@@ -33,36 +34,126 @@
         return `${parts[0]}/${parts[1]}`;
     }
 
+    function loadPosition() {
+        try {
+            const raw = localStorage.getItem(POS_STORAGE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.left === 'number' && typeof parsed.top === 'number' &&
+                !isNaN(parsed.left) && !isNaN(parsed.top)) {
+                return parsed;
+            }
+        } catch {}
+        return null;
+    }
+
+    function savePosition(left, top) {
+        try {
+            localStorage.setItem(POS_STORAGE_KEY, JSON.stringify({ left, top }));
+        } catch {}
+    }
+
+    function clearPosition() {
+        try {
+            localStorage.removeItem(POS_STORAGE_KEY);
+        } catch {}
+    }
+
+    function applyPosition(el) {
+        const pos = loadPosition();
+        if (pos) {
+            const maxLeft = Math.max(0, window.innerWidth - 140);
+            const maxTop = Math.max(0, window.innerHeight - 40);
+            el.style.left = `${Math.min(Math.max(0, pos.left), maxLeft)}px`;
+            el.style.top = `${Math.min(Math.max(0, pos.top), maxTop)}px`;
+            el.style.right = 'auto';
+            el.style.bottom = 'auto';
+        } else {
+            el.style.left = 'auto';
+            el.style.top = 'auto';
+            el.style.right = '20px';
+            el.style.bottom = '20px';
+        }
+    }
+
+    function makeDraggable(el) {
+        let isDragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        el.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            isDragging = true;
+            const rect = el.getBoundingClientRect();
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+
+            el.style.left = `${rect.left}px`;
+            el.style.top = `${rect.top}px`;
+            el.style.right = 'auto';
+            el.style.bottom = 'auto';
+            el.style.cursor = 'grabbing';
+            e.preventDefault();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const maxLeft = Math.max(0, window.innerWidth - el.offsetWidth);
+            const maxTop = Math.max(0, window.innerHeight - el.offsetHeight);
+            el.style.left = `${Math.min(Math.max(0, e.clientX - offsetX), maxLeft)}px`;
+            el.style.top = `${Math.min(Math.max(0, e.clientY - offsetY), maxTop)}px`;
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            el.style.cursor = 'grab';
+            const rect = el.getBoundingClientRect();
+            savePosition(rect.left, rect.top);
+        });
+
+        el.addEventListener('dblclick', () => {
+            clearPosition();
+            applyPosition(el);
+        });
+
+        window.addEventListener('resize', () => {
+            if (loadPosition()) applyPosition(el);
+        });
+    }
+
     function showFloatBadge(text, bg, color, border, title = '') {
         let el = document.getElementById(BADGE_ID);
         if (!el) {
             el = document.createElement('div');
             el.id = BADGE_ID;
+            el.style.cssText = `
+                position: fixed !important;
+                z-index: 2147483647 !important;
+                padding: 6px 12px !important;
+                font-size: 13px !important;
+                font-weight: 600 !important;
+                line-height: 1.4 !important;
+                border-radius: 999px !important;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+                cursor: grab !important;
+                user-select: none !important;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+            `;
             document.body.appendChild(el);
+            applyPosition(el);
+            makeDraggable(el);
         }
         el.textContent = text;
-        el.title = title;
-        el.style.cssText = `
-            position: fixed;
-            right: 20px;
-            bottom: 20px;
-            z-index: 999999;
-            padding: 6px 12px;
-            font-size: 13px;
-            font-weight: 600;
-            line-height: 1.4;
-            border-radius: 999px;
-            background: ${bg};
-            color: ${color};
-            border: 1px solid ${border};
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            cursor: default;
-            user-select: none;
-        `;
+        el.title = `${title}\n\n（按住可拖动，双击恢复右下角）`;
+        el.style.setProperty('background', bg, 'important');
+        el.style.setProperty('color', color, 'important');
+        el.style.setProperty('border', `1px solid ${border}`, 'important');
     }
 
-    // 尝试从当前页面直接提取最新的 commit 时间
     function extractLatestDateFromDOM() {
         const timeEls = document.querySelectorAll('relative-time[datetime]');
         let latest = null;
@@ -70,14 +161,13 @@
             const dt = el.getAttribute('datetime');
             if (!dt) continue;
             const d = new Date(dt);
-            if (!isNaN(d.getTime())) {
-                if (!latest || d > latest) latest = d;
+            if (!isNaN(d.getTime()) && (!latest || d > latest)) {
+                latest = d;
             }
         }
         return latest;
     }
 
-    // 备用：如果当前不在仓库首页（比如在 Issues/PR 页面），直接请求仓库首页 HTML 解析时间（不走 API，无限流）
     async function fetchLatestDateFromHTML(repo) {
         try {
             const res = await fetch(`https://github.com/${repo}`, { credentials: 'include' });
@@ -98,6 +188,8 @@
     }
 
     let lastRepo = '';
+    let isFetching = false;
+
     async function checkRepo() {
         const repo = getRepoInfo();
         if (!repo) {
@@ -107,28 +199,30 @@
             return;
         }
 
-        // 先检查是否已归档
         const isArchived = !!document.querySelector('#repository-container-header .Label--attention, .flash-warn');
         const archivedText = document.body.innerText.includes('This repository has been archived by the owner');
-
         if (archivedText && isArchived) {
             showFloatBadge('📦 已归档', '#eaeef2', '#57606a', '#afb8c1', `仓库 ${repo} 已被作者归档只读`);
             lastRepo = repo;
             return;
         }
 
-        // 优先从当前页面 DOM 提取
         let latestDate = extractLatestDateFromDOM();
-
-        // 如果不在首页且没找到时间，则后台静默拉取首页 HTML
-        if (!latestDate && repo !== lastRepo) {
-            lastRepo = repo;
+        if (!latestDate && repo !== lastRepo && !isFetching) {
+            isFetching = true;
+            showFloatBadge('⏳ 读取更新中...', '#f6f8fa', '#57606a', '#d0d7de', `正在解析 ${repo}`);
             latestDate = await fetchLatestDateFromHTML(repo);
+            isFetching = false;
         }
 
-        if (!latestDate) return;
-        lastRepo = repo;
+        if (!latestDate) {
+            if (!document.getElementById(BADGE_ID)) {
+                showFloatBadge('⚪ 未获取到时间', '#f6f8fa', '#57606a', '#d0d7de', `当前页面未检测到时间戳: ${repo}`);
+            }
+            return;
+        }
 
+        lastRepo = repo;
         const diffDays = Math.floor((Date.now() - latestDate) / 86400000);
         const dateStr = latestDate.toISOString().split('T')[0];
         const tip = `仓库: ${repo}\n页面检测到最新动态: ${dateStr}\n距今: ${diffDays} 天`;
