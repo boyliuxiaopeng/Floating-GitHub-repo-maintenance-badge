@@ -2,7 +2,7 @@
 // @name         Floating GitHub repo maintenance badge
 // @name:en      Floating GitHub repo maintenance badge
 // @name:zh-CN   GitHub 仓库维护状态悬浮徽章
-// @version      3.0.0
+// @version      3.1.0
 // @namespace    https://greasyfork.org/users/82488
 // @description  Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update
 // @description:en  Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update
@@ -11,7 +11,9 @@
 // @match        hhttps://github.com/*/*
 // @website      none
 // @icon         none
-// @grant        none
+// @grant        GM_registerMenuCommand
+// @grant        GM_getValue
+// @grant        GM_setValue
 // @run-at       document-idle
 // @license      GNU GPLv3
 // ==/UserScript==
