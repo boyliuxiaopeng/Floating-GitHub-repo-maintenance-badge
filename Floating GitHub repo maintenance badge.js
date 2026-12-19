@@ -2,7 +2,7 @@
 // @name         Floating GitHub repo maintenance badge
 // @name:en      Floating GitHub repo maintenance badge
 // @name:zh-CN   GitHub 仓库维护状态悬浮徽章
-// @version      3.2.0
+// @version      3.3.0
 // @namespace    https://greasyfork.org/users/82488
 // @description  Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update
 // @description:en  Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update
@@ -21,10 +21,10 @@
 (function () {
     'use strict';
 
-    console.log('[GH维护徽章 v4.3] 脚本已启动');
+    console.log('[GH维护徽章 v3.2] 脚本已启动');
 
-    const BADGE_ID = 'gh-maint-float-badge-v43';
-    const POS_KEY = 'gh_maint_badge_pos_v43';
+    const BADGE_ID = 'gh-maint-float-badge';
+    const POS_KEY = 'gh_maint_badge_pos';
 
     const EXCLUDED = new Set([
         'settings', 'notifications', 'explore', 'marketplace', 'pulls',
