@@ -1,9 +1,59 @@
-# Floating-GitHub-repo-maintenance-badge
 # GitHub 仓库维护状态悬浮徽章
-Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update.\
-访问 GitHub 仓库时，在页面右下角固定显示活跃/停更状态及具体天数。\
-## 功能：
-默认位置在右下角，左键按住支持拖动位置、脚本下拉展开自定义修改天数以展示维护状态。
-## 如下图：
-![悬浮徽章预览](./Screenshot/2026-12-19_05-59-26.png)
-![悬浮徽章预览](./Screenshot/2026-12-19_06-00-19.png)
+
+**浮动 GitHub 存储库维护徽章**
+
+> 访问 GitHub 仓库时，在页面右下角固定显示活跃/停更状态及具体天数。<br>
+> Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update.
+
+---
+
+## 预览效果
+<p align="center">
+  <img src="./Screenshot/2026-12-19_05-59-26.png" width="48%" alt="活跃状态预览">
+  &nbsp;
+  <img src="./Screenshot/2026-12-19_06-00-19.png" width="48%" alt="停更状态预览">
+</p>
+
+
+## 主要功能
+
+- **实时状态徽章**：访问 GitHub 仓库页面时，在右下角固定展示仓库的维护状态（活跃 / 停更）及距离上次更新的具体天数。
+- **智能过滤非仓库页面**：匹配 `https://github.com/*/*`，并自动跳过 `settings`、`notifications`、`explore`、`marketplace`、`pulls`、`issues`、`sponsors`、`topics`、`trending`、`collections`、`events`、`organizations`、`orgs`、`users`、`search`、`features`、`enterprise`、`login`、`pricing` 等非仓库路径，减少无效显示。
+- **轻量加载**：在 `document-idle` 阶段运行，尽量不干扰仓库页面的正常加载。
+- **位置记忆 / 快捷交互**（如脚本包含对应功能可保留，否则请删除）：支持记录悬浮徽章位置及点击新标签页跳转。
+
+## 安装方式
+
+1. 安装用户脚本管理器扩展（如 Tampermonkey / 篡改猴、Violentmonkey / 暴力猴）。
+2. 前往脚本安装页面点击安装：[Floating-GitHub-repo-maintenance-badge](https://greasyfork.org/zh-CN/scripts/611821-floating-github-repo-maintenance-badge)。
+3. 打开任意 GitHub 仓库页面即可在右下角看到悬浮徽章。
+
+## 基本信息
+
+- **作者**：[暖色浮余生](https://greasyfork.org/users/82488)
+- **开源协议**：GNU General Public License v3.0（`GPL-3.0-or-later`）
+- **源码 / 反馈**：[油猴页](https://greasyfork.org/zh-CN/scripts/611821-floating-github-repo-maintenance-badge)、[Github](https://github.com/boyliuxiaopeng/Simple-scrolling/issues)
+
+---
+
+## English
+
+### Features
+
+- **维护状态徽章**: Displays a fixed badge in the bottom-right corner of GitHub repository pages showing active/inactive status and the exact number of days since the last update.
+- **非存储库页面过滤**: Matches `https://github.com/*/*` while skipping system and utility paths such as `settings`, `notifications`, `explore`, `marketplace`, `pulls`, `issues`, `sponsors`, `topics`, `trending`, `collections`, `events`, `organizations`, `orgs`, `users`, `search`, `features`, `enterprise`, `login`, and `pricing`.
+- **轻量化装载**: Runs at `document-idle` to avoid interfering with initial page rendering.
+- **位置记忆和快速操作** *（仅在您的脚本中实现时才保留）*: Remembers badge position and supports opening related links in a new tab.
+
+### Installation
+
+1. Install a userscript manager extension (e.g., Tampermonkey or Violentmonkey).
+2. Install the script from: `[Replace with your Greasy Fork script URL]`.
+3. Visit any GitHub repository to view the floating badge in the bottom-right corner.
+
+### Info
+
+- **Author**: [暖色浮余生](https://greasyfork.org/users/82488)
+- **License**: GNU General Public License v3.0 (`GPL-3.0-or-later`)
+- **存储库/问题**: `[Replace with your GitHub repository URL]`
+
