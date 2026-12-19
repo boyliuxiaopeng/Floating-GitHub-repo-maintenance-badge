@@ -42,10 +42,10 @@
 
 ### Features
 
-- **维护状态徽章**: Displays a fixed badge in the bottom-right corner of GitHub repository pages showing active/inactive status and the exact number of days since the last update.
-- **非存储库页面过滤**: Matches `https://github.com/*/*` while skipping system and utility paths such as `settings`, `notifications`, `explore`, `marketplace`, `pulls`, `issues`, `sponsors`, `topics`, `trending`, `collections`, `events`, `organizations`, `orgs`, `users`, `search`, `features`, `enterprise`, `login`, and `pricing`.
-- **轻量化装载**: Runs at `document-idle` to avoid interfering with initial page rendering.
-- **位置记忆和快速操作** *（仅在您的脚本中实现时才保留）*: Remembers badge position and supports opening related links in a new tab.
+- **Maintenance Status Badge**: Displays a fixed badge in the bottom-right corner of GitHub repository pages showing active/inactive status and the exact number of days since the last update.
+- **Non-repository page filtering**: Matches `https://github.com/*/*` while skipping system and utility paths such as `settings`, `notifications`, `explore`, `marketplace`, `pulls`, `issues`, `sponsors`, `topics`, `trending`, `collections`, `events`, `organizations`, `orgs`, `users`, `search`, `features`, `enterprise`, `login`, and `pricing`.
+- **Lightweight Loading**: Runs at `document-idle` to avoid interfering with initial page rendering.
+- **Position Memory and Quick Actions** **: Remembers badge position and supports opening related links in a new tab.
 
 ### Installation
 
@@ -57,5 +57,5 @@
 
 - **Author**: [暖色浮余生](https://greasyfork.org/users/82488)
 - **License**: GNU General Public License v3.0 (`GPL-3.0-or-later`)
-- **存储库/问题**: `[Replace with your GitHub repository URL]`
+- **Repository/Issue**: [油猴页](https://greasyfork.org/zh-CN/scripts/611821-floating-github-repo-maintenance-badge)、[Github](https://github.com/boyliuxiaopeng/Simple-scrolling/issues)
 
