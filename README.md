@@ -1,7 +1,9 @@
 # GitHub 仓库维护状态悬浮徽章
 
-**浮动 GitHub 存储库维护徽章**
+[![version](https://img.shields.io/badge/version-3.6.0-blue)](Floating-GitHub-repo-maintenance-badge.user.js)
+[![license](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](./LICENSE)
 
+**浮动 GitHub 存储库维护徽章**
 > 访问 GitHub 仓库时，在页面右下角固定显示活跃/停更状态及具体天数。<br>
 > Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update.
 
