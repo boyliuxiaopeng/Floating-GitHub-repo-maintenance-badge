@@ -1,6 +1,6 @@
 # GitHub 仓库维护状态悬浮徽章
 
-[![version](https://img.shields.io/badge/version-3.6.0-blue)](./Floating-GitHub-repo-maintenance-badge.js)
+[![version](https://img.shields.io/badge/version-3.6.0-blue)](./Floating-GitHub-repo-maintenance-badge)
 [![license](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](./LICENSE)
 
 **浮动 GitHub 存储库维护徽章**
