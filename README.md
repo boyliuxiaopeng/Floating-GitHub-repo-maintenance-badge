@@ -22,7 +22,7 @@
 - **实时状态徽章**：访问 GitHub 仓库页面时，在右下角固定展示仓库的维护状态（活跃 / 停更）及距离上次更新的具体天数。
 - **智能过滤非仓库页面**：匹配 `https://github.com/*/*`，并自动跳过 `settings`、`notifications`、`explore`、`marketplace`、`pulls`、`issues`、`sponsors`、`topics`、`trending`、`collections`、`events`、`organizations`、`orgs`、`users`、`search`、`features`、`enterprise`、`login`、`pricing` 等非仓库路径，减少无效显示。
 - **轻量加载**：在 `document-idle` 阶段运行，尽量不干扰仓库页面的正常加载。
-- **位置记忆 / 快捷交互**（如脚本包含对应功能可保留，否则请删除）：支持记录悬浮徽章位置及点击新标签页跳转。
+- **位置记忆 / 快捷交互**：支持记录悬浮徽章位置（徽章双击回到默认位置右下角）、按住徽章可拖动释放页面任意位置、下拉菜单可自定义时间周期。
 
 ## 安装方式
 
@@ -34,7 +34,7 @@
 
 - **作者**：[暖色浮余生](https://greasyfork.org/users/82488)
 - **开源协议**：GNU General Public License v3.0（`GPL-3.0-or-later`）
-- **源码 / 反馈**：[油猴页](https://greasyfork.org/zh-CN/scripts/611821-floating-github-repo-maintenance-badge)、[Github](https://github.com/boyliuxiaopeng/Simple-scrolling/issues)
+- **源码 / 反馈**：[油猴页](https://greasyfork.org/zh-CN/scripts/611821-floating-github-repo-maintenance-badge)、[Github](https://github.com/boyliuxiaopeng/Floating-GitHub-repo-maintenance-badge/issues)
 
 ---
 
