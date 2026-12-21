@@ -45,7 +45,7 @@
 - **Maintenance Status Badge**: Displays a fixed badge in the bottom-right corner of GitHub repository pages showing active/inactive status and the exact number of days since the last update.
 - **Non-repository page filtering**: Matches `https://github.com/*/*` while skipping system and utility paths such as `settings`, `notifications`, `explore`, `marketplace`, `pulls`, `issues`, `sponsors`, `topics`, `trending`, `collections`, `events`, `organizations`, `orgs`, `users`, `search`, `features`, `enterprise`, `login`, and `pricing`.
 - **Lightweight Loading**: Runs at `document-idle` to avoid interfering with initial page rendering.
-- **Position Memory and Quick Actions** **: Remembers badge position and supports opening related links in a new tab.
+- **Position Memory and Quick Actions**: Supports saving the position of the floating badge (double-tap the badge to return it to its default position in the lower-right corner); hold the badge to drag it to any location on the page; the drop-down menu allows you to customize the time interval.
 
 ### Installation
 
