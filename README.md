@@ -50,7 +50,7 @@
 ### Installation
 
 1. Install a userscript manager extension (e.g., Tampermonkey or Violentmonkey).
-2. Install the script from: `[Replace with your Greasy Fork script URL]`.
+2. Install the script from: [Floating-GitHub-repo-maintenance-badge](https://greasyfork.org/zh-CN/scripts/611821-floating-github-repo-maintenance-badge).
 3. Visit any GitHub repository to view the floating badge in the bottom-right corner.
 
 ### Info
