@@ -3,8 +3,8 @@
 [![version](https://img.shields.io/badge/version-3.6.0-blue)](https://github.com/boyliuxiaopeng/Floating-GitHub-repo-maintenance-badge/blob/main/Floating%20GitHub%20repo%20maintenance%20badge.js)
 [![license](https://img.shields.io/badge/license-GPL--3.0--or--later-green)](./LICENSE)
 
-> 作用：访问 GitHub 仓库时，在页面右下角固定显示活跃/停更状态及具体天数。<br>
-> widget & booster: Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update.
+> 作用：访问 GitHub 仓库时，在页面右下角固定显示活跃/停更状态及具体天数。辅助我们快速判断该仓库是否活跃，值得浏览。<br>
+> widget & booster: Displays a fixed badge in the bottom-right corner of GitHub repositories showing active/inactive status and exact days since the last update.This helps us quickly determine whether the repository is active and worth exploring.
 
 ---
 
